@@ -1,4 +1,3 @@
-
 // Joyce Xie
 class Dinosaur {
 
@@ -8,9 +7,16 @@ class Dinosaur {
   float imgW, imgH;
   float speed;
   int health;
-  boolean isDead;
   String type;
+  boolean isDead;
+  boolean fighting = false;
+  PImage frozenFrame;
+  int freezeUntil = 0;
+  int damage = 20;
+  int lastAttackTime = 0;
+  int attackCooldown = 1000;
   Gif dinoGif;
+
 
   // Constructor
   Dinosaur(float x, float y, String type) {
@@ -41,7 +47,12 @@ class Dinosaur {
   // Member methods
   void display() {
     imageMode(CENTER);
-    image(dinoGif, x, y, imgW, imgH);
+
+    if (millis() < freezeUntil) {
+      image(frozenFrame, x, y, imgW, imgH);
+    } else {
+      image(dinoGif, x, y, imgW, imgH);
+    }
   }
 
   void move() {
@@ -54,12 +65,29 @@ class Dinosaur {
 
   void takeDamage(int damage) {
     health -= damage;
+    frozenFrame = dinoGif.get();
+    freezeUntil = millis() + 200;
+    
+
     if (health <= 0) {
       isDead = true;
     }
   }
 
-  boolean checkCollision() {
+  boolean checkCollision(Animal a) {
+    float distance = abs(x - a.x);
+
+    if (distance <= 50) {
+      return true;
+    }
+    return false;
+  }
+
+  boolean canAttack() {
+    if (millis() - lastAttackTime >= attackCooldown) {
+      lastAttackTime = millis();
+      return true;
+    }
     return false;
   }
 }

@@ -1,4 +1,3 @@
-
 class HomeBase {
   int health = 100;
   float x = 85;

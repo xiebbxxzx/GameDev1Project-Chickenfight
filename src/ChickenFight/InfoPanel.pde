@@ -1,11 +1,11 @@
-
 void infoPanel() {
   fill(0);
   textAlign(LEFT, CENTER);
   textSize(25);
   text("Grain: " + grain + "/" + maxGrain, 20, 30);
 
-  button(400, 490, 200, 80, "Chicken: 3 Grain");
+  button(270, 490, 220, 80, "Chicken: 3 Grain");
+  button(510, 490, 220, 80, "Buff Chicken : 5 Grain");
 }
 
 void regenerateGrain() {
