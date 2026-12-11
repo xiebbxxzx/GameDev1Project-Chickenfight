@@ -21,6 +21,6 @@ Contribution: Sprites, sound, code
 ## How to run
 
 1. Download and unzip the project
-2. Open `src/ChickenFight/ChickenFight.pde` in Processing
-3. Install `gifAnimation` and `Sound` libraries
-4. Press Run, then click **Click to Start**
+2. Open src/ChickenFight/ChickenFight.pde in Processing
+3. Install gifAnimation and Sound libraries
+4. Press Run, then click Click to Start
